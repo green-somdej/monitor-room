@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบตรวจสำหรับบริษัทผู้รับจ้าง · ตรวจถังขยะและมาตรฐานจุดวางถัง</title>
+<meta name="description" content="สำหรับผู้ตรวจของบริษัทผู้รับจ้าง: ตรวจถังขยะและมาตรฐานจุดวางถังขยะ">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wrapper.css">
+</head>
+<body>
+<!-- ลิงก์แยกของบริษัทผู้รับจ้าง: เปิดเว็บแอปหน้า ?page=contractor เสมอ (เข้าสู่ระบบด้วยบัญชีผู้ตรวจบริษัท)
+     เห็นเฉพาะงานตรวจ โซนของตน และผลงานของตนเอง · ผู้ดูแลระบบดูผลงานทั้งหมดจากลิงก์ของโรงพยาบาล -->
+<div id="loading" class="ct" role="status" aria-live="polite">
+  <div class="topbar" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">🧺</div>
+    <h1>ระบบตรวจสำหรับบริษัทผู้รับจ้าง</h1>
+    <p class="sub">ตรวจถังขยะ · ตรวจมาตรฐานจุดวางถังขยะ</p>
+    <p class="hint">กำลังเปิดระบบ...</p>
+  </div>
+</div>
+
+<div id="setup" class="bg ct">
+  <div class="box"><h2>⚙️ ยังไม่ได้ตั้งค่า</h2><p style="font-size:14px">ผู้ดูแลระบบ: แก้ค่า <code>WEBAPP_URL</code> ในไฟล์ <code>wrapper.js</code></p></div>
+</div>
+
+<iframe id="app" title="ระบบตรวจสำหรับบริษัทผู้รับจ้าง" allow="camera; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a id="alt" class="alt" target="_blank" rel="noopener">เปิดในแท็บใหม่ ↗</a>
+
+<script>window.GS_FORCE = { page: 'contractor' };</script>
+<script src="wrapper.js"></script>
+</body>
+</html>

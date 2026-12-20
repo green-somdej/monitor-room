@@ -9,21 +9,12 @@ const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby4v0Qq10wd1Yicw_vka
   const show = id => { $(id).style.display = id === 'app' ? 'block' : 'flex'; };
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(WEBAPP_URL)) { show('setup'); return; }
 
-  // ใบไม้ปลิวและข้อความสถานะหมุนเวียน
-  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && $('leaves')) {
-    const em = ['🍃', '🌿', '🍂', '🌱'];
-    $('leaves').innerHTML = Array.from({ length: 12 }, (_, i) =>
-      `<span class="leaf" style="left:${5 + i * 8}%;font-size:${14 + (i * 5 % 12)}px;animation-duration:${8 + (i * 3 % 7)}s;animation-delay:-${(i * 1.7).toFixed(1)}s"><b>${em[i % em.length]}</b></span>`).join('');
-  }
-  const msgs = document.querySelectorAll('#status span');
-  let k = 0;
-  const timer = setInterval(() => { msgs[k].classList.remove('on'); k = (k + 1) % msgs.length; msgs[k].classList.add('on'); }, 1600);
-
   // พารามิเตอร์: ของหน้า (เช่น ?page=placement) + ค่าบังคับของหน้านี้ (contractor.html)
   const qs = new URLSearchParams(location.search);
   const force = window.GS_FORCE || {};
   Object.keys(force).forEach(key => qs.set(key, force[key]));
+  // gh = โฟลเดอร์ของหน้า GitHub นี้ → ระบบใช้ทำลิงก์ไปหน้าอื่น (เช่น หน้าตรวจถังขยะ) ให้เปิดผ่าน GitHub เสมอ
+  qs.set('gh', location.origin + location.pathname.replace(/[^/]*$/, ''));
   const s = qs.toString();
   const url = WEBAPP_URL + (s ? '?' + s : '');
 
@@ -31,9 +22,8 @@ const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby4v0Qq10wd1Yicw_vka
   alt.href = url;
   show('loading');
   app.onload = () => {
-    clearInterval(timer);
     $('loading').classList.add('out');
-    setTimeout(() => { $('loading').style.display = 'none'; }, 750);
+    setTimeout(() => { $('loading').style.display = 'none'; }, 400);
     alt.style.display = 'block';
   };
   app.src = url;

@@ -13,30 +13,15 @@
 <body>
 <!-- ทางเข้าของเจ้าหน้าที่โรงพยาบาล: เปิดเว็บแอปเต็มจอ ทุกหน้าในระบบเปิดผ่านลิงก์นี้ เช่น ?page=placement
      บริษัทผู้รับจ้างใช้ลิงก์แยก contractor.html · URL เว็บแอปแก้ที่ wrapper.js -->
-<div id="loading" class="bg" role="status" aria-live="polite">
-  <div id="leaves" aria-hidden="true"></div>
+<!-- หน้าโหลด: เรียบ ไม่มีภาพเคลื่อนไหวหมุน · แถบบางด้านบนบอกว่ากำลังโหลด -->
+<div id="loading" role="status" aria-live="polite">
+  <div class="topbar" aria-hidden="true"><i></i></div>
   <div class="wrap">
-    <div class="logo" aria-hidden="true">
-      <div class="ring"></div><div class="ring"></div>
-      <div class="globe">
-        <svg class="land" viewBox="0 0 192 96" preserveAspectRatio="none"><g fill="#a7f3d0" fill-opacity=".7">
-          <path d="M8 30c10-12 26-10 30 0s-6 18-14 22-20-8-16-22z"/><path d="M52 60c8-6 20-4 22 6s-10 16-18 12-10-12-4-18z"/><path d="M70 18c10-6 22 0 20 10s-14 8-20 4-6-10 0-14z"/>
-          <path d="M104 30c10-12 26-10 30 0s-6 18-14 22-20-8-16-22z"/><path d="M148 60c8-6 20-4 22 6s-10 16-18 12-10-12-4-18z"/><path d="M166 18c10-6 22 0 20 10s-14 8-20 4-6-10 0-14z"/></g></svg>
-      </div>
-      <div class="orbit"><span>🍃</span></div>
-    </div>
+    <div class="mark" aria-hidden="true">🌿</div>
     <h1>GREEN &amp; 5S HOSPITAL SYSTEM</h1>
     <p class="sub">ระบบบริหารจัดการสิ่งแวดล้อม 5ส และการจัดการขยะ</p>
-    <div class="status" id="status">
-      <span class="on">🌱 กำลังเปิดระบบ...</span>
-      <span>🏥 เชื่อมต่อข้อมูลหน่วยงาน</span>
-      <span>♻️ เตรียมข้อมูลการตรวจถังขยะ</span>
-      <span>📊 จัดเตรียมรายงานและสถิติ</span>
-    </div>
-    <div class="bar"><i></i></div>
+    <p class="hint">กำลังเปิดระบบ...</p>
   </div>
-  <svg class="hills" style="height:120px;animation-duration:50s;opacity:.35" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#a7f3d0" d="M0 60 Q150 15 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z"/></svg>
-  <svg class="hills" style="height:70px;animation-duration:30s" viewBox="0 0 2400 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#10b981" fill-opacity=".5" d="M0 35 Q200 5 400 35 T800 35 T1200 35 T1600 35 T2000 35 T2400 35 V70 H0Z"/></svg>
 </div>
 
 <div id="setup" class="bg">
